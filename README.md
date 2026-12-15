@@ -70,8 +70,8 @@ Command line:
 
 ```bash
 xcode-select --install        # once
-./scripts/build.sh            # -> build/DriveKey.app
-./scripts/package.sh          # -> build/DriveKey-<version>.dmg / .zip
+bash scripts/build.sh         # -> build/DriveKey.app
+bash scripts/package.sh       # -> build/DriveKey-<version>.dmg / .zip
 ```
 
 Pushing a tag such as `v1.0.0` builds and publishes a release via GitHub Actions.
@@ -79,8 +79,8 @@ Pushing a tag such as `v1.0.0` builds and publishes a release via GitHub Actions
 To ship a notarized build (no Gatekeeper warning) you need an Apple Developer Program membership:
 
 ```bash
-DEVELOPER_ID="Developer ID Application: Your Name (TEAMID)" ./scripts/build.sh
-NOTARY_PROFILE=your-notary-profile ./scripts/package.sh
+DEVELOPER_ID="Developer ID Application: Your Name (TEAMID)" bash scripts/build.sh
+NOTARY_PROFILE=your-notary-profile bash scripts/package.sh
 ```
 
 ## How it works
