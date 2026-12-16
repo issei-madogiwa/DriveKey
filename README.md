@@ -4,7 +4,7 @@
 
 <p align="center">
 An unofficial, open-source unlocker for <b>WD Security</b> password-protected drives (My Passport and others) —
-native on <b>Apple Silicon</b> (M1–M4) and Intel Macs.<br>
+native on <b>every Apple Silicon Mac</b> (M1 and later) and on Intel Macs.<br>
 Built because WD's own unlock app no longer runs on Apple Silicon.<br>
 <a href="#日本語">日本語の説明はこちら</a>
 </p>
@@ -24,7 +24,7 @@ DriveKey sends the same SCSI commands as WD's app, natively on Apple Silicon, so
 
 ## Does this sound like your problem?
 
-- **WD Drive Unlock** does not open, crashes, or asks to be updated on an **M1 / M2 / M3 / M4 Mac**
+- **WD Drive Unlock** does not open, crashes, or asks to be updated on an **Apple Silicon Mac (M1 / M2 / M3 / M4 / M5 or later)**
 - You see: *"You must run the WD Drive Unlock application from the WD Drive Unlock CD associated with the drive you want to unlock."*
 - Your **My Passport** (or My Book / Elements with WD Security) shows only the **"WD Unlocker"** virtual CD and the real disk never mounts
 - You know the password but have no way to enter it on macOS Sonoma / Sequoia / Tahoe or later
@@ -35,7 +35,7 @@ DriveKey replaces WD Drive Unlock in all of these cases.
 
 - Unlock WD Security–locked drives with your existing password (no data is changed)
 - Shows the drive's status and your password hint
-- Universal binary (arm64 + x86_64), macOS 12 or later
+- Universal binary: runs natively on all Apple Silicon chips (M1 and later) and on Intel; macOS 12 or later
 - GUI and command line (`--status`, `--unlock`)
 - English / Japanese UI (follows your macOS language)
 - No kernel extension, no helper, no network access; your password never leaves the Mac
@@ -103,7 +103,7 @@ sent as `45 00 00 00 00 00 00 20` + 32-byte digest.
 |---|---|---|---|
 | WD My Passport (25E3) | MacBook Air M3 | 27 | ✅ |
 
-Reports for other models are welcome — please open an issue with the output of `--status`.
+Any Apple Silicon chip should work (the app has no chip-specific code). Reports for other drives and Macs are welcome — please open an issue with the output of `--status`.
 
 ## Disclaimer
 
@@ -118,7 +118,7 @@ Credits: protocol research by the [wdpassport-utils](https://github.com/0-duke/w
 
 ## 日本語
 
-**DriveKey** は、WD Security でパスワードロックした My Passport などを **Apple Silicon（M1〜M4）の Mac** でロック解除するための、非公式・オープンソースのアプリです。
+**DriveKey** は、WD Security でパスワードロックした My Passport などを **Apple Silicon（M1以降）の Mac** でロック解除するための、非公式・オープンソースのアプリです。
 
 ### 作った理由
 
@@ -130,7 +130,7 @@ DriveKey は WD のアプリと同じ SCSI コマンドを Apple Silicon でネ�
 
 ### こんな症状で困っていませんか？
 
-- M1 / M2 / M3 / M4 の Mac で **WD Drive Unlock（WD ドライブ ロック解除）が起動しない・落ちる・アップデートを求められる**
+- Apple Silicon（M1 / M2 / M3 / M4 / M5 以降）の Mac で **WD Drive Unlock（WD ドライブ ロック解除）が起動しない・落ちる・アップデートを求められる**
 - 「ロック解除するドライブに関連付けられている WD Drive Unlock CD から WD Drive Unlock アプリケーションを実行しなければなりません」と表示されて先に進めない
 - **My Passport** をつないでも **「WD Unlocker」** の仮想CDしか出てこず、本体のディスクがマウントされない
 - パスワードはわかっているのに、Mac で入力する手段がない（WD Security / WD Discovery でも解除できない）
